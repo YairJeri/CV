@@ -11,29 +11,48 @@ export interface Props {
 
 const { t, resume, lang } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const isEs = lang === "es";
+
+const tracks = [
+    {
+        key: "data-ml",
+        label: isEs ? "Datos y ML" : "Data & ML",
+        pdf: `CV_Yair_Jeri_Data_ML_${lang}.pdf`,
+    },
+    {
+        key: "backend-systems",
+        label: isEs ? "Backend y Sistemas" : "Backend & Systems",
+        pdf: `CV_Yair_Jeri_Backend_Systems_${lang}.pdf`,
+    },
+    {
+        key: "fullstack",
+        label: "Full-Stack SWE",
+        pdf: `CV_Yair_Jeri_FullStack_${lang}.pdf`,
+    },
+];
 ---
 
 <section id="Resume" class="relative">
-    <div class="mb-10 text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono">
+    <div class="mb-8">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400 block mb-2">
             {t.resume.badge}
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-white tracking-tight">
             {t.resume.title}
         </h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-8 bg-surface/90 border border-white/10 rounded-2xl shadow-xl backdrop-blur">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 sm:p-8 bg-surface/80 border border-white/[0.08] rounded-2xl">
         {/* Education Block */}
         <div class="flex flex-col gap-3">
-            <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider font-semibold">
+            <span class="text-xs font-mono text-sky-400 uppercase tracking-wider font-semibold">
                 {resume.education.title}
             </span>
-            <div class="p-4 rounded-xl bg-black/40 border border-white/5">
-                <h4 class="text-base font-bold text-white mb-1">
+            <div class="p-4 rounded-xl bg-black/40 border border-white/[0.06] flex-1 flex flex-col justify-center">
+                <h4 class="text-base font-heading font-bold text-white mb-1">
                     {t.resume.degree}
                 </h4>
-                <p class="text-xs font-mono text-cyan-400 mb-2">
+                <p class="text-xs font-mono text-sky-400 mb-2">
                     {t.resume.university}
                 </p>
                 <p class="text-xs text-zinc-400 leading-relaxed">
@@ -42,14 +61,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
             </div>
         </div>
 
-        {/* Languages Block */}
+        {/* Languages & Role-Specific CV Downloads */}
         <div class="flex flex-col gap-3">
-            <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider font-semibold">
+            <span class="text-xs font-mono text-sky-400 uppercase tracking-wider font-semibold">
                 {t.resume.languagesTitle}
             </span>
-            <div class="flex flex-col gap-2.5">
+            <div class="flex flex-col gap-2">
                 {resume.languages.content.map((langItem) => (
-                    <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                    <div class="p-3 rounded-xl bg-black/40 border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
                         <span class="text-sm font-bold text-white font-mono shrink-0">
                             {langItem.language}
                         </span>
@@ -60,15 +79,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                 ))}
             </div>
 
-            {/* Quick CV Download button */}
-            <div class="pt-2 mt-auto">
-                <a
-                    href={`${base}/files/CV_Yair Jeri_${lang}.pdf?v=2`}
-                    download={`CV_Yair Jeri_${lang}.pdf`}
-                    class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-cyan-500 text-zinc-300 hover:text-black border border-white/10 hover:border-cyan-400 transition-all duration-200"
-                >
-                    {t.resume.downloadButton}
-                </a>
+            {/* Role-Specific 1-Page PDF Downloads */}
+            <div class="pt-3 mt-auto border-t border-white/[0.06]">
+                <span class="text-[11px] font-mono text-zinc-400 block mb-2">
+                    {isEs ? "Descargar CV (1 página) por perfil:" : "Download 1-Page CV by role:"}
+                </span>
+                <div class="flex flex-wrap gap-2">
+                    {tracks.map((tr) => (
+                        <a
+                            href={`${base}/files/${tr.pdf}?v=3`}
+                            download={tr.pdf}
+                            class="inline-flex items-center justify-center py-2 px-3 rounded-lg text-xs font-mono font-semibold bg-white/[0.05] hover:bg-white text-zinc-200 hover:text-black border border-white/[0.08] transition-colors"
+                        >
+                            {tr.label} ↓
+                        </a>
+                    ))}
+                    <a
+                        href={`${base}/${lang}/cv`}
+                        class="inline-flex items-center justify-center py-2 px-3 rounded-lg text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors"
+                    >
+                        {isEs ? "Ver todos →" : "Preview all →"}
+                    </a>
+                </div>
             </div>
         </div>
     </div>

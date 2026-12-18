@@ -74,16 +74,15 @@ const en: Translations = {
     name: "English",
     flag: "fi-us",
     home: {
-        badge: "AVAILABLE FOR ENGINEERING ROLES",
+        badge: "OPEN TO INTERNSHIPS & JUNIOR ROLES",
         title: ["Engineering", "Portfolio"],
         prev: "I'm a",
         specialization: [
-            "Full Stack Developer",
-            "Systems & Algorithms Engineer",
-            "Data Science & ML Practitioner",
-            "Real-time Graphics & Simulation Enthusiast"
+            "Software & Data Engineer",
+            "Applied ML Practitioner",
+            "Backend & Systems Builder"
         ],
-        about: "Computer Science student and full stack software engineer specialized in distributed systems, real-time computational algorithms, machine learning pipelines, and low-level performance optimization.",
+        about: "Final-year Computer Science student focused on Software Engineering, Data Pipelines, and Applied Machine Learning. Experienced building end-to-end systems—from 51.4M-record forecasting pipelines and PostgreSQL schemas to distributed Go services and C++17 engines.",
         viewProjects: "View Selected Work",
         contact: "Get in Touch",
         downloadCv: "Download CV (PDF)",
@@ -100,21 +99,21 @@ const en: Translations = {
         roleSubtitle: "Systems & Algorithms",
     },
     about: {
-        badge: "ENGINEERING PROFILE",
+        badge: "FOCUS AREAS",
         title: "About Me",
-        header: "Building high-performance software systems with algorithmic rigor and practical engineering discipline.",
+        header: "Three areas I work on across my personal and university projects.",
         columns: [
             {
-                title: "Full Stack & Distributed Systems",
-                desc: "Experienced with reactive frontend architectures and robust backend services across Java Spring, Node.js, relational and document stores."
+                title: "Data Pipelines & Tabular ML",
+                desc: "Cleaning large raw datasets (Polars, SQL), preventing data leakage in time-series splits, and evaluating LightGBM, PyTorch, and SVD models."
             },
             {
-                title: "Computational & Algorithmic Rigor",
-                desc: "Focus on writing genuine implementations of graph algorithms, numerical physical simulation, and spatial partitioning with mathematical precision."
+                title: "Backend & Databases",
+                desc: "Building REST APIs and worker services in Python, Go, and Java Spring Boot backed by PostgreSQL schemas with strict constraints."
             },
             {
-                title: "Applied Machine Learning & Graphics",
-                desc: "Strong foundations in TensorFlow, statistical data modeling, and low-level hardware rendering pipelines in C++ and graphics APIs."
+                title: "Systems & Interactive Web",
+                desc: "Writing multithreaded C++17 networking and GPU compute code, plus fast static dashboards in Astro and Preact."
             }
         ]
     },
@@ -150,9 +149,9 @@ const en: Translations = {
     resume: {
         badge: "EDUCATION",
         title: "Education & Background",
-        degree: "Computer Science (70% Completed)",
+        degree: "B.S. in Computer Science (Final-Year Student)",
         university: "Universidad Peruana de Ciencias Aplicadas (UPC)",
-        focus: "Focus on software development, algorithms, and distributed systems fundamentals.",
+        focus: "Core coursework completed; available immediately for pre-professional internships and junior engineering roles.",
         languagesTitle: "Language Proficiencies",
         downloadButton: "Download Curriculum Vitae (PDF) ↓"
     },

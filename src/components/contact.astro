@@ -14,22 +14,22 @@ const { t, email, linkedin, github } = Astro.props;
 
 <footer
     id="contact"
-    class="pt-16 pb-8 bg-surface rounded-t-4xl text-default text-center"
+    class="mt-8 p-8 sm:p-10 rounded-2xl bg-surface/80 border border-white/[0.08] text-default text-center print:hidden"
 >
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-4xl font-bold font-heading text-heading mb-6">
+    <div class="max-w-2xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-white mb-3">
             {t.contact.title}
         </h2>
-        <p class="text-lg mb-10 opacity-80">{t.contact.text}</p>
+        <p class="text-sm sm:text-base text-zinc-400 mb-8 leading-relaxed">
+            {t.contact.text}
+        </p>
 
-        <div
-            class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12"
-        >
+        <div class="flex flex-wrap justify-center items-center gap-3 mb-8">
             <a
                 href={`mailto:${email}`}
-                class="flex items-center gap-2 hover:text-accent hover:drop-shadow-[0_0_6px_var(--color-accent)] hover:-translate-y-1 transition-all duration-300"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs sm:text-sm font-mono text-zinc-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors"
             >
-                <Icon name="email" size={28} />
+                <Icon name="email" size={16} />
                 {email}
             </a>
 
@@ -37,9 +37,9 @@ const { t, email, linkedin, github } = Astro.props;
                 href={linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center gap-2 hover:text-accent hover:drop-shadow-[0_0_6px_var(--color-accent)] hover:-translate-y-1 transition-all duration-300"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs sm:text-sm font-mono text-zinc-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors"
             >
-                <Icon name="linkedin" size={28} />
+                <Icon name="linkedin" size={16} />
                 LinkedIn
             </a>
 
@@ -47,15 +47,15 @@ const { t, email, linkedin, github } = Astro.props;
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center gap-2 hover:text-accent hover:drop-shadow-[0_0_6px_var(--color-accent)] hover:-translate-y-1 transition-all duration-300"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs sm:text-sm font-mono text-zinc-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors"
             >
-                <Icon name="github" size={28} />
+                <Icon name="github" size={16} />
                 GitHub
             </a>
         </div>
 
-        <div class="border-t border-gray-700 pt-6 text-sm text-gray-400">
-            © {new Date().getFullYear()} Yair Jeri — Todos los derechos reservados.
+        <div class="border-t border-white/[0.06] pt-5 text-xs font-mono text-zinc-500">
+            © {new Date().getFullYear()} Guido Yair Jeri
         </div>
     </div>
 </footer>

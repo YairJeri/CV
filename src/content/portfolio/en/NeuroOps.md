@@ -6,6 +6,7 @@ github: "https://github.com/YairJeri/NYC-Taxi-Demand"
 url: "https://YairJeri.github.io/NYC-Taxi-Demand/"
 tags: ["Go", "Docker", "Distributed ML", "Astro", "Preact", "gRPC/REST"]
 lang: "en"
+order: 4
 ---
 
 ### Project Overview

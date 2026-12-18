@@ -5,16 +5,15 @@ const es: Translations = {
     name: "Español",
     flag: "fi-es",
     home: {
-        badge: "DISPONIBLE PARA OPORTUNIDADES",
+        badge: "DISPONIBLE PARA PRÁCTICAS Y ROLES JUNIOR",
         title: ["Portafolio de", "Ingeniería"],
         prev: "Soy",
         specialization: [
-            "Desarrollador Full Stack",
-            "Ingeniero de Sistemas y Algoritmos",
-            "Practicante de Ciencia de Datos e IA",
-            "Entusiasta de Gráficos y Simulación"
+            "Ingeniero de Software y Datos",
+            "Practicante de ML Aplicado",
+            "Desarrollador Backend y Sistemas"
         ],
-        about: "Estudiante de Ciencias de la Computación y desarrollador de software enfocado en sistemas distribuidos, algoritmos computacionales en tiempo real, flujos de machine learning y optimización de rendimiento.",
+        about: "Estudiante de últimos ciclos de Ciencias de la Computación enfocado en Ingeniería de Software, Pipelines de Datos y Machine Learning Aplicado. Experiencia construyendo sistemas completos: desde pipelines sobre +51.4M de registros y PostgreSQL hasta servicios en Go y motores en C++17.",
         viewProjects: "Ver Proyectos",
         contact: "Contactar",
         downloadCv: "Descargar CV (PDF)",
@@ -31,21 +30,21 @@ const es: Translations = {
         roleSubtitle: "Sistemas y Algoritmos",
     },
     about: {
-        badge: "PERFIL PROFESIONAL",
+        badge: "ÁREAS DE ENFOQUE",
         title: "Acerca de mí",
-        header: "Construcción de sistemas de software de alto rendimiento con rigor algorítmico y disciplina de ingeniería.",
+        header: "Tres áreas en las que trabajo dentro de mis proyectos personales y universitarios.",
         columns: [
             {
-                title: "Full Stack y Sistemas Distribuidos",
-                desc: "Experiencia en arquitecturas frontend reactivas y servicios backend robustos en Java Spring, Node.js, bases de datos relacionales y NoSQL."
+                title: "Pipelines de Datos y ML Tabular",
+                desc: "Limpieza de grandes volúmenes de datos (Polars, SQL), validación temporal sin fugas de datos y evaluación con LightGBM, PyTorch y SVD."
             },
             {
-                title: "Rigor Algorítmico y Computacional",
-                desc: "Enfoque en implementaciones reales de teoría de grafos, simulación física numérica y particionamiento espacial con precisión matemática."
+                title: "Backend y Bases de Datos",
+                desc: "Desarrollo de APIs REST y servicios worker en Python, Go y Java Spring Boot sobre esquemas PostgreSQL con restricciones estrictas."
             },
             {
-                title: "Machine Learning Aplicado y Gráficos",
-                desc: "Sólidas bases en TensorFlow, modelado estadístico de datos y pipelines de renderizado por hardware en C++ y APIs gráficas."
+                title: "Sistemas y Web Interactiva",
+                desc: "Programación multihilo en C++17 para redes y cómputo en GPU, junto con dashboards estáticos rápidos en Astro y Preact."
             }
         ]
     },
@@ -81,9 +80,9 @@ const es: Translations = {
     resume: {
         badge: "EDUCACIÓN",
         title: "Educación y Trayectoria",
-        degree: "Ciencias de la Computación (70% Completado)",
+        degree: "Ciencias de la Computación (Últimos ciclos)",
         university: "Universidad Peruana de Ciencias Aplicadas (UPC)",
-        focus: "Énfasis en desarrollo de software, algoritmos y fundamentos de sistemas distribuidos.",
+        focus: "Cursos de carrera completados; disponibilidad inmediata para prácticas preprofesionales y roles junior.",
         languagesTitle: "Dominio de Idiomas",
         downloadButton: "Descargar Currículum Vitae (PDF) ↓"
     },

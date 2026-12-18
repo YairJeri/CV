@@ -12,99 +12,79 @@ const skillDomains = [
     {
         title: t.skills.domains[0].title,
         subtitle: t.skills.domains[0].subtitle,
-        accent: "border-cyan-500/30 text-cyan-400 bg-cyan-500/10",
         items: [
-            { name: "C / C++", icon: "cpp", context: "Systems, Algorithms, 3D Graphics" },
-            { name: "C#", icon: "csharp", context: "Desktop, Tooling & Engines" },
-            { name: "Rust", icon: "rust", context: "Safe Concurrency & Tooling" },
-            { name: "Java", icon: "java", context: "Enterprise Backend Architectures" },
-            { name: "Python", icon: "python", context: "Data Science, Scripting & ML" },
-            { name: "JavaScript / TypeScript", icon: "typescript", context: "Strict-type Web & UI Engines" },
-            { name: "HTML5 / CSS3", icon: "html", context: "Semantic Layouts & Styling" },
-            { name: "Bash", icon: "bash", context: "Unix Shell & Automation" },
+            { name: "Python", icon: "python" },
+            { name: "SQL", icon: "postgresql" },
+            { name: "C / C++17", icon: "cpp" },
+            { name: "Go", icon: "linux" },
+            { name: "Java", icon: "java" },
+            { name: "TypeScript", icon: "typescript" },
+            { name: "Bash", icon: "bash" },
         ],
     },
     {
         title: t.skills.domains[1].title,
         subtitle: t.skills.domains[1].subtitle,
-        accent: "border-emerald-500/30 text-emerald-400 bg-emerald-500/10",
         items: [
-            { name: "Spring Boot", icon: "spring", context: "Robust Services & Auth" },
-            { name: "Node.js / Express", icon: "nodejs", context: "Event-driven APIs" },
-            { name: "Flask", icon: "flask", context: "Lightweight Python APIs" },
-            { name: "GraphQL", icon: "graphql", context: "Typed Schema Queries" },
-            { name: "PostgreSQL / MySQL", icon: "postgresql", context: "Relational Modeling & Indices" },
-            { name: "MongoDB", icon: "mongodb", context: "Document Data Stores" },
-            { name: "SQLite / SQL Server", icon: "sqlite", context: "Embedded & Enterprise Storage" },
-            { name: "Docker", icon: "docker", context: "Containerization & Workflows" },
-            { name: "AWS", icon: "aws", context: "Cloud Infrastructure Basics" },
+            { name: "PostgreSQL", icon: "postgresql" },
+            { name: "MySQL / SQLite", icon: "sqlite" },
+            { name: "MongoDB", icon: "mongodb" },
+            { name: "Docker", icon: "docker" },
+            { name: "Spring Boot", icon: "spring" },
+            { name: "Node.js / Express", icon: "nodejs" },
+            { name: "Flask", icon: "flask" },
         ],
     },
     {
         title: t.skills.domains[2].title,
         subtitle: t.skills.domains[2].subtitle,
-        accent: "border-purple-500/30 text-purple-400 bg-purple-500/10",
         items: [
-            { name: "OpenGL / Vulkan", icon: "opengl", context: "Hardware Acceleration Pipelines" },
-            { name: "Three.js", icon: "threejs", context: "3D Web Graphics & Scenes" },
-            { name: "Unity / Godot", icon: "unity", context: "Game Engines & Interactive Worlds" },
-            { name: "Astro", icon: "astro", context: "Islands Architecture & Speed" },
-            { name: "Angular", icon: "angular", context: "Single Page Applications" },
-            { name: "React / Preact", icon: "react", context: "Reactive Component State" },
-            { name: "TailwindCSS", icon: "tailwindcss", context: "Design Tokens & Clean Layout" },
-            { name: "TensorFlow", icon: "tensorflow", context: "Machine Learning Models" },
-            { name: "Git / GitHub", icon: "git", context: "Collaborative Version Control" },
-            { name: "Figma / Canva", icon: "figma", context: "UI Prototyping & Visual Design" },
+            { name: "LightGBM / Scikit-learn", icon: "brain" },
+            { name: "PyTorch / TensorFlow", icon: "tensorflow" },
+            { name: "Polars / Pandas", icon: "python" },
+            { name: "Astro / Preact / React", icon: "astro" },
+            { name: "TailwindCSS", icon: "tailwindcss" },
+            { name: "Vulkan / OpenGL", icon: "vulkan" },
+            { name: "Git / GitHub Actions", icon: "git" },
         ],
     },
 ];
 ---
 
 <section id="Skills" class="relative">
-    <div class="mb-10 text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono">
+    <div class="mb-8">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400 block mb-2">
             {t.skills.badge}
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-white tracking-tight mb-2">
             {t.skills.title}
         </h2>
-        <p class="text-zinc-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+        <p class="text-zinc-400 text-sm max-w-2xl leading-relaxed">
             {t.skills.description}
         </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {
-            skillDomains.map((domain) => (
-                <div class="flex flex-col p-6 rounded-2xl bg-surface/90 border border-white/10 shadow-xl backdrop-blur transition-all duration-300 hover:border-white/20">
-                    <div class="mb-5 pb-4 border-b border-white/10">
-                        <span class={`inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold mb-2.5 border ${domain.accent}`}>
-                            {domain.title}
-                        </span>
-                        <p class="text-xs text-zinc-400 leading-relaxed font-mono">
-                            {domain.subtitle}
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col gap-3 flex-1">
-                        {domain.items.map((skill) => (
-                            <div class="flex items-center gap-3.5 p-2.5 rounded-xl bg-black/40 border border-white/5 hover:border-cyan-500/40 hover:bg-white/5 transition-all">
-                                <div class="w-8 h-8 rounded-lg bg-zinc-900 flex items-center justify-center p-1.5 shrink-0 border border-white/10">
-                                    <Icon name={skill.icon} size={20} class="text-zinc-300" />
-                                </div>
-                                <div class="flex flex-col min-w-0">
-                                    <span class="text-xs font-bold text-zinc-100 font-mono truncate">
-                                        {skill.name}
-                                    </span>
-                                    <span class="text-[11px] text-zinc-400 truncate">
-                                        {skill.context}
-                                    </span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {skillDomains.map((domain) => (
+            <div class="p-5 rounded-2xl bg-surface/80 border border-white/[0.08] flex flex-col gap-4">
+                <div class="pb-3 border-b border-white/[0.06]">
+                    <h3 class="text-sm font-heading font-bold text-white mb-1">
+                        {domain.title}
+                    </h3>
+                    <p class="text-xs font-mono text-zinc-400">
+                        {domain.subtitle}
+                    </p>
                 </div>
-            ))
-        }
+
+                <div class="flex flex-wrap gap-2">
+                    {domain.items.map((skill) => (
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/40 border border-white/[0.07] text-xs font-mono text-zinc-200 hover:border-sky-400/40 transition-colors">
+                            <Icon name={skill.icon} size={14} class="text-sky-400 shrink-0" />
+                            <span>{skill.name}</span>
+                        </span>
+                    ))}
+                </div>
+            </div>
+        ))}
     </div>
 </section>

@@ -215,21 +215,37 @@ function generateResumePdf(data, outputPath) {
     }
   }
 
+  // --- EDUCATION (Prioritized near top for student/internship applications) ---
+  if (data.education?.content) {
+    addSectionHeader(data.education.title || (data.lang === 'es' ? 'Educación' : 'Education'));
+    doc.setFontSize(8.5);
+
+    data.education.content.forEach((edu, idx) => {
+      doc.setFont('helvetica', idx === 0 ? 'bold' : 'normal');
+      doc.setTextColor(idx === 0 ? 15 : 71, idx === 0 ? 23 : 85, idx === 0 ? 42 : 105);
+      const prefix = idx === 0 ? '' : '• ';
+      const splitEdu = doc.splitTextToSize(`${prefix}${edu}`, contentWidth - 4);
+      checkPageBreak(splitEdu.length * 11 + 2);
+      doc.text(splitEdu, margin + 2, y);
+      y += splitEdu.length * 11 + 2;
+    });
+  }
+
   // --- TECHNICAL SKILLS ---
   if (data.skills?.content) {
     addSectionHeader(data.skills.title || (data.lang === 'es' ? 'Habilidades Técnicas' : 'Technical Skills'));
     doc.setFontSize(8.5);
 
-    const labelColWidth = 175;
+    const labelColWidth = 145;
     const descColWidth = contentWidth - labelColWidth - 6;
 
     for (const skillGroup of data.skills.content) {
       for (const [groupName, items] of Object.entries(skillGroup)) {
         const itemsStr = Array.isArray(items) ? items.join('; ') : String(items);
         const splitItems = doc.splitTextToSize(itemsStr, descColWidth);
-        const blockHeight = Math.max(13, splitItems.length * 11);
+        const blockHeight = Math.max(12, splitItems.length * 10.5);
 
-        checkPageBreak(blockHeight + 3);
+        checkPageBreak(blockHeight + 2);
 
         doc.setFont('helvetica', 'bold');
         doc.setTextColor(15, 23, 42);
@@ -260,35 +276,20 @@ function generateResumePdf(data, outputPath) {
       }
 
       const splitDesc = doc.splitTextToSize(descPart, contentWidth - 14);
-      const projHeight = 12 + splitDesc.length * 11 + 4;
+      const projHeight = 11 + splitDesc.length * 10.5 + 3;
       checkPageBreak(projHeight);
 
       // Line 1: Project Name & Tech Badge
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(15, 23, 42);
       doc.text(`• ${titlePart}`, margin + 4, y);
-      y += 11;
+      y += 10.5;
 
       // Line 2+: Indented technical summary
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(71, 85, 105);
       doc.text(splitDesc, margin + 14, y);
-      y += splitDesc.length * 11 + 3;
-    }
-  }
-
-  // --- EDUCATION ---
-  if (data.education?.content) {
-    addSectionHeader(data.education.title || (data.lang === 'es' ? 'Educación' : 'Education'));
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor(51, 65, 85);
-
-    for (const edu of data.education.content) {
-      const splitEdu = doc.splitTextToSize(`• ${edu}`, contentWidth - 8);
-      checkPageBreak(splitEdu.length * 11.5 + 3);
-      doc.text(splitEdu, margin + 4, y);
-      y += splitEdu.length * 11.5 + 2;
+      y += splitDesc.length * 10.5 + 3;
     }
   }
 
@@ -298,7 +299,7 @@ function generateResumePdf(data, outputPath) {
     doc.setFontSize(8.5);
 
     for (const langItem of data.languages.content) {
-      checkPageBreak(13);
+      checkPageBreak(12);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(15, 23, 42);
       doc.text(`• ${langItem.language}:`, margin + 4, y);
@@ -306,56 +307,7 @@ function generateResumePdf(data, outputPath) {
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(71, 85, 105);
       doc.text(langItem.level, margin + 85, y);
-      y += 12;
-    }
-  }
-
-  // --- CERTIFICATES APPENDED AS PAGES ---
-  const certDir = path.join(projectRoot, 'src', 'content', 'cert');
-  if (fs.existsSync(certDir)) {
-    const certFiles = fs.readdirSync(certDir)
-      .filter(f => /\.(jpe?g|png)$/i.test(f))
-      .sort((a, b) => {
-        const numA = parseInt(a.replace(/\D/g, ''), 10) || 0;
-        const numB = parseInt(b.replace(/\D/g, ''), 10) || 0;
-        return numA - numB;
-      });
-
-    for (const certFile of certFiles) {
-      const certPath = path.join(certDir, certFile);
-      const imgBuffer = fs.readFileSync(certPath);
-      const base64 = imgBuffer.toString('base64');
-      const imgData = 'data:image/jpeg;base64,' + base64;
-
-      try {
-        const props = doc.getImageProperties(imgData);
-        const isLandscape = props.width >= props.height;
-
-        doc.addPage('a4', isLandscape ? 'landscape' : 'portrait');
-
-        const curPageW = doc.internal.pageSize.getWidth();
-        const curPageH = doc.internal.pageSize.getHeight();
-
-        const certMargin = 18;
-        const maxW = curPageW - certMargin * 2;
-        const maxH = curPageH - certMargin * 2;
-        const imgAspect = props.width / props.height;
-
-        let targetW = maxW;
-        let targetH = targetW / imgAspect;
-
-        if (targetH > maxH) {
-          targetH = maxH;
-          targetW = targetH * imgAspect;
-        }
-
-        const posX = (curPageW - targetW) / 2;
-        const posY = (curPageH - targetH) / 2;
-
-        doc.addImage(imgData, 'JPEG', posX, posY, targetW, targetH);
-      } catch (err) {
-        console.warn(`Could not add cert ${certFile} to PDF:`, err.message);
-      }
+      y += 11.5;
     }
   }
 
@@ -370,26 +322,33 @@ function generateResumePdf(data, outputPath) {
   console.log(`Generated CV PDF: ${outputPath} (${(pdfBuffer.length / 1024).toFixed(1)} KB)`);
 }
 
+const tracks = [
+  { file: 'resume.md', prefix: 'CV_Yair Jeri' },
+  { file: 'data-ml.md', prefix: 'CV_Yair_Jeri_Data_ML' },
+  { file: 'backend-systems.md', prefix: 'CV_Yair_Jeri_Backend_Systems' },
+  { file: 'fullstack.md', prefix: 'CV_Yair_Jeri_FullStack' },
+];
+
 function buildAllPdfs() {
-  console.log('Building CV PDFs directly from Markdown content...');
+  console.log('Building role-specific CV PDFs directly from Markdown content...');
 
   for (const lang of languages) {
-    const mdPath = path.join(projectRoot, 'src', 'content', 'resume', lang, 'resume.md');
-    if (!fs.existsSync(mdPath)) {
-      console.warn(`File not found: ${mdPath}`);
-      continue;
-    }
+    for (const track of tracks) {
+      const mdPath = path.join(projectRoot, 'src', 'content', 'resume', lang, track.file);
+      if (!fs.existsSync(mdPath)) {
+        console.warn(`File not found: ${mdPath}`);
+        continue;
+      }
 
-    const data = parseResumeMarkdown(mdPath);
+      const data = parseResumeMarkdown(mdPath);
 
-    // Save to public/files so Astro dev & build automatically includes them
-    const publicPdfPath = path.join(projectRoot, 'public', 'files', `CV_Yair Jeri_${lang}.pdf`);
-    generateResumePdf(data, publicPdfPath);
+      const publicPdfPath = path.join(projectRoot, 'public', 'files', `${track.prefix}_${lang}.pdf`);
+      generateResumePdf(data, publicPdfPath);
 
-    // Also sync to dist/files if dist exists
-    const distPdfPath = path.join(projectRoot, 'dist', 'files', `CV_Yair Jeri_${lang}.pdf`);
-    if (fs.existsSync(path.join(projectRoot, 'dist'))) {
-      generateResumePdf(data, distPdfPath);
+      const distPdfPath = path.join(projectRoot, 'dist', 'files', `${track.prefix}_${lang}.pdf`);
+      if (fs.existsSync(path.join(projectRoot, 'dist'))) {
+        generateResumePdf(data, distPdfPath);
+      }
     }
   }
 

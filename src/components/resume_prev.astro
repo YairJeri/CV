@@ -15,7 +15,11 @@ const { resume } = Astro.props;
         >
             {resume.education.title}
         </h3>
-        <p class="text-base block">{resume.education.content}</p>
+        <ul class="space-y-1.5 text-base">
+            {resume.education.content.map((item) => (
+                <li>{item}</li>
+            ))}
+        </ul>
     </div>
 
     <div class="sm:max-w-1/2 w-full px-0 sm:px-6">

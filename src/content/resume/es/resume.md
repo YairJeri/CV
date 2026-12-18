@@ -3,71 +3,60 @@ name: "Guido Yair Abel Jeri Saldaña"
 lang: "es"
 image: "../../../assets/images/photo.jpg"
 quickInformation: [
-  "Estudiante de Ciencias de la Computación",
+  "Ingeniero de Software y Datos/ML (Estudiante de últimos ciclos)",
   "Lima, Perú",
   "Email: Guidoyair@hotmail.com",
   "Tel: +51 966 121 010",
-  "LinkedIn: Yair Jeri",
-  "Sitio web: https://yairjeri.github.io/CV",
-  "GitHub: YairJeri"
+  "LinkedIn: linkedin.com/in/yair-jeri-37113436b",
+  "Portafolio: https://yairjeri.github.io/CV",
+  "GitHub: github.com/YairJeri"
 ]
 professionalProfile: {
   title: "Perfil Profesional",
   content: [
-    "Estudiante de Ciencias de la Computación con sólidos fundamentos en algoritmos, ingeniería de sistemas y arquitecturas orientadas a datos. Perfil versátil que abarca Ciencia de Datos, Inteligencia Artificial, fundamentos de Big Data y desarrollo de software de alto rendimiento.",
-    "Experiencia práctica en diseño e implementación de sistemas distribuidos, pipelines de machine learning y motores computacionales de bajo nivel utilizando C/C++, Python, Go y Java.",
-    "Fuerte comprensión de optimización algorítmica, modelado probabilístico y principios arquitectónicos de Big Data (escalabilidad horizontal vs. vertical, localidad de datos y particionamiento de cargas de trabajo en paralelo).",
-    "Motivado y adaptable para resolver desafíos técnicos en analítica de datos, sistemas inteligentes e infraestructura backend escalable."
+    "Estudiante de últimos ciclos de Ciencias de la Computación enfocado en Ingeniería de Software, Pipelines de Datos y Machine Learning Aplicado. Experiencia construyendo sistemas completos: desde procesar +51.4M de registros eléctricos con pruebas anti-leakage y esquemas PostgreSQL hasta servicios distribuidos en Go/Docker y motores en C++17. Disponibilidad inmediata para prácticas preprofesionales y roles junior."
   ]
 }
 skills:
   title: "Habilidades Técnicas"
   content:
-    - "Ciencia de Datos e IA":
-        - "Análisis de Datos y ML (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn)"
-        - "Deep Learning y Computación Neuronal (TensorFlow, Keras, Vulkan Compute Shaders)"
-        - "Modelado Probabilístico y Toma de Decisiones (Inferencia Bayesiana, Reducción CSP)"
-      "Big Data y Sistemas Distribuidos":
-        - "Arquitectura Distribuida (Pipelines Master-Worker, Go, orquestación Docker)"
-        - "Conceptos de Big Data (Escalado horizontal vs. vertical, partición de trabajo, localidad de datos)"
-        - "Sistemas Asíncronos y Redes (Multithreading, programación de sockets, TCP/UDP)"
-      "Desarrollo de Software y Sistemas":
-        - "Lenguajes: C/C++ (C++17), Python, Go, Java, TypeScript, SQL"
-        - "Backend y APIs (Spring Boot, Express, Node.js, arquitecturas RESTful)"
-        - "Tecnologías Web y UI (Astro, Preact/React, TailwindCSS)"
-      "Bases de Datos y Herramientas":
-        - "Relacionales y NoSQL (PostgreSQL, MySQL, MongoDB, SQLite, SQL Server)"
-        - "DevOps y Herramientas (Git, GitHub Actions, Docker, entornos Linux)"
+    - "Lenguajes":
+        - "Python, SQL, C/C++ (C++17), Go, Java, TypeScript"
+      "Datos y Machine Learning":
+        - "LightGBM, PyTorch, Scikit-learn, Polars, Pandas, NumPy, Plotly.js, OpenCV"
+      "Backend y Bases de Datos":
+        - "PostgreSQL, MySQL, MongoDB, SQLite, APIs REST, Node.js, Spring Boot"
+      "DevOps y Frontend":
+        - "Docker, Linux, Git, GitHub Actions (CI/CD), Astro, Preact / React, TailwindCSS"
 education: {
   title: "Educación",
   content: [
-    "Bachiller en Ciencias de la Computación (70% completado), Universidad Peruana de Ciencias Aplicadas - Marzo 2021 a la fecha",
-    "Énfasis en complejidad algorítmica, sistemas distribuidos, fundamentos de Big Data e inteligencia artificial."
+    "Ciencias de la Computación — Universidad Peruana de Ciencias Aplicadas (UPC) | Marzo 2021 – Actualidad",
+    "Estudiante de últimos ciclos (cursos de carrera completados; disponibilidad inmediata para prácticas preprofesionales)."
   ]
 }
 languages: {
   title: "Idiomas",
   content: [
     { language: "Español", level: "Nativo" },
-    { language: "Inglés", level: "Intermedio – lectura y redacción técnica, análisis de papers y comunicación técnica" }
+    { language: "Inglés", level: "Intermedio – lectura técnica, papers e interacción profesional" }
   ]
 }
 additionalInfo: {
   title: "Información Adicional",
   content: [
-    "Disponibilidad inmediata para prácticas y roles junior",
-    "Conocimiento práctico de metodologías ágiles (Scrum, Kanban)",
-    "Gran capacidad de aprendizaje autodirigido enfocado en fundamentos de ingeniería"
+    "Disponibilidad inmediata para prácticas preprofesionales y roles junior",
+    "Experiencia práctica con metodologías ágiles (Scrum, Kanban), pruebas unitarias y automatización CI/CD"
   ]
 }
 projects: {
   title: "Proyectos Seleccionados",
   content: [
-    "CineGraph (Python, PyTorch, Polars, Truncated SVD): Motor de recomendación e inteligencia de grafos sobre 33M de calificaciones. Autoencoders profundos, factorización SVD y modularidad Louvain.",
-    "CPPNN (C++17, Vulkan, Dear ImGui): Motor de deep learning de alto rendimiento con compute shaders en Vulkan para operaciones matriciales aceleradas por GPU, grafos de cómputo e interfaz interactiva.",
-    "NeuroOps (Go, Docker, REST API, Astro): Plataforma de ML distribuido con orquestación Master-Worker para delegación y balanceo de cargas de entrenamiento en contenedores Docker.",
-    "Minesweeper CSP (Python, OpenCV, Satisfacción de Restricciones): Solucionador autónomo combinando visión por computadora en tiempo real e inferencia probabilística bayesiana exacta mediante programación dinámica.",
-    "Network Engine (C++17, Winsock, Multithreading): Biblioteca de red multihilo no bloqueante con soporte híbrido TCP/UDP, secuenciación de paquetes y colas seguras para subprocesos."
+    "Predicción de Demanda Eléctrica del Norte del Perú (Python, LightGBM, Polars, PostgreSQL, Astro): Pipeline completo de forecasting (t+1) sobre +51.4M de registros de facturación en 619 distritos. Logró 4.93% WAPE (+15.77% MAE vs. baseline en test ciego) con pruebas anti-leakage, esquema PostgreSQL y dashboard en GitHub Pages.",
+    "CineGraph (Python, PyTorch, Polars, Truncated SVD, Preact): Motor de recomendación y grafos sobre 33M de calificaciones (MovieLens). Autoencoder en PyTorch (23% menor MSE vs. PCA), Truncated SVD (NDCG@10 0.864), clustering Louvain y visualizador interactivo.",
+    "CPPNN (C++17, Vulkan, Dear ImGui): Librería de redes neuronales desde cero con compute shaders en Vulkan para multiplicación matricial en GPU, grafos de cómputo e interfaz de inspección en tiempo real.",
+    "NeuroOps — NYC Taxi Demand (Go, Docker, API REST, Astro): Pipeline distribuido Master-Worker en Go para orquestación de entrenamiento ML en contenedores Docker, monitoreo de nodos y dashboard web.",
+    "Minesweeper CSP (Python, OpenCV, Programación Dinámica): Solucionador autónomo que combina visión por computadora en tiempo real con inferencia bayesiana exacta para calcular probabilidades óptimas."
   ]
 }
 ---

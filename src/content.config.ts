@@ -11,6 +11,9 @@ const portfolio = defineCollection({
         url: z.string().optional(),
         tags: z.array(z.string()),
         lang: z.string(),
+        order: z.number().optional(),
+        featured: z.boolean().optional(),
+        metrics: z.array(z.string()).optional(),
     }),
 });
 

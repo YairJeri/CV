@@ -5,6 +5,7 @@ image: "../assets/MinesweeperCSP.png"
 github: "https://github.com/YairJeri/minesweeper-csp"
 tags: ["C++17", "OpenCV", "CSP", "Bayesian Inference", "ImGui"]
 lang: "es"
+order: 5
 ---
 
 ### Descripción del Proyecto

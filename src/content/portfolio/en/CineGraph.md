@@ -6,6 +6,7 @@ github: "https://github.com/YairJeri/cinegraph"
 url: "https://yairjeri.github.io/cinegraph/"
 tags: ["Python", "PyTorch", "Polars", "Machine Learning", "Graph Theory", "Preact", "Astro"]
 lang: "en"
+order: 2
 ---
 
 ### Project Overview

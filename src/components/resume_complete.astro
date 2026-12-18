@@ -8,147 +8,160 @@ export interface Props {
 const { resume } = Astro.props;
 ---
 
-<div class="border-t-2 py-4">
-    <h1 class="text-2xl sm:text-3xl font-bold leading-10 m-0 text-center mb-6">
-        {resume.name}
-    </h1>
-    <h2
-        class="text-[11px] sm:text-lg leading-[1.2] text-default/80 text-center w-full sm:w-2/3 mx-auto flex flex-wrap justify-center gap-x-2"
-    >
-        {
-            resume.quickInformation.map((info, i) => {
-                const urlPattern = /(https?:\/\/[^\s|]+)/g;
-                const emailPattern =
-                    /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
-
-                const parts = info
-                    .split(emailPattern)
-                    .flatMap((part) =>
-                        emailPattern.test(part)
-                            ? [`mailto:${part}`]
-                            : part.split(urlPattern).flat(),
-                    );
-
-                return (
-                    <span class="whitespace-nowrap flex gap-1">
-                        {parts.map((part, j) => {
-                            if (part.startsWith("mailto:")) {
-                                const email = part.replace("mailto:", "");
-                                return (
-                                    <a
-                                        href={part}
-                                        class="underline text-blue-600"
-                                    >
-                                        {email}
-                                    </a>
-                                );
-                            } else if (part.startsWith("http")) {
-                                return (
-                                    <a
-                                        href={part}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="underline text-blue-600"
-                                    >
-                                        {part}
-                                    </a>
-                                );
-                            } else {
-                                return part;
-                            }
-                        })}
-                        {i < resume.quickInformation.length - 1 && (
-                            <span>|</span>
-                        )}
-                    </span>
-                );
-            })
-        }
-    </h2>
-</div>
-
-<div class="border-t-2 pb-6">
-    <h3 class="text-xl sm:text-2xl font-bold leading-10 m-0">
-        {resume.professionalProfile.title}
-    </h3>
-    <p class="text-default/80 text-base mx-auto">
-        {resume.professionalProfile.content.join(" ")}
-    </p>
-</div>
-
-<div class="border-t-2 pb-6">
-    <h3 class="text-xl sm:text-2xl font-bold leading-10 mt-2">
-        {resume.skills.title}
-    </h3>
-    <div class="flex flex-wrap gap-6 mt-2">
-        {
-            resume.skills.content.map((skillCategory) => {
-                const categoryNames = Object.keys(skillCategory);
-                return (
-                    <ol class="space-y-2">
-                        {categoryNames.map((categoryName) => (
-                            <li class="text-sm text-heading">
-                                <h4 class="font-semibold text-lg text-heading">
-                                    {categoryName}
-                                </h4>
-                                <ul class="ml-6 list-disc space-y-1">
-                                    {skillCategory[categoryName].map((item) => (
-                                        <li class="text-base text-gray-500">
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </li>
-                        ))}
-                    </ol>
-                );
-            })
-        }
-    </div>
-</div>
-
-<div class="border-t-2 pb-6">
-    <h3 class="text-xl sm:text-2xl font-bold leading-10 mt-2">
-        {resume.education.title}
-    </h3>
-    <p class="text-base block">{resume.education.content}</p>
-</div>
-
-<div class="border-t-2 pb-6">
-    <h3 class="text-xl sm:text-2xl font-bold leading-10 mt-2">
-        {resume.languages.title}
-    </h3>
-    <div class="text-base">
-        <ul class="ml-6 list-disc items-center">
+<div class="space-y-6 text-zinc-200">
+    {/* Header */}
+    <div class="p-6 sm:p-8 rounded-2xl bg-surface/90 border border-white/10 shadow-xl backdrop-blur text-center">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+            {resume.name}
+        </h1>
+        <div class="text-xs sm:text-sm text-zinc-400 font-mono flex flex-wrap justify-center gap-x-3 gap-y-1.5 max-w-3xl mx-auto">
             {
-                resume.languages.content.map((lang) => (
-                    <li>
-                        <div class="flex flex-row gap-2">
-                            <p class="font-semibold text-lg">
-                                {lang.language}:
-                            </p>
-                            <p class="block font-normal text-heading text-base">
-                                {lang.level}
-                            </p>
-                        </div>
-                    </li>
-                ))
+                resume.quickInformation.map((info, i) => {
+                    const urlPattern = /(https?:\/\/[^\s|]+)/g;
+                    const emailPattern = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+
+                    const parts = info
+                        .split(emailPattern)
+                        .flatMap((part) =>
+                            emailPattern.test(part)
+                                ? [`mailto:${part}`]
+                                : part.split(urlPattern).flat(),
+                        );
+
+                    return (
+                        <span class="inline-flex items-center gap-1.5">
+                            {parts.map((part) => {
+                                if (part.startsWith("mailto:")) {
+                                    const email = part.replace("mailto:", "");
+                                    return (
+                                        <a href={part} class="text-cyan-400 hover:underline">
+                                            {email}
+                                        </a>
+                                    );
+                                } else if (part.startsWith("http")) {
+                                    return (
+                                        <a
+                                            href={part}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="text-cyan-400 hover:underline"
+                                        >
+                                            {part}
+                                        </a>
+                                    );
+                                } else {
+                                    return <span>{part}</span>;
+                                }
+                            })}
+                            {i < resume.quickInformation.length - 1 && (
+                                <span class="text-zinc-600 ml-1">•</span>
+                            )}
+                        </span>
+                    );
+                })
             }
+        </div>
+    </div>
+
+    {/* Professional Profile */}
+    <div class="p-6 sm:p-8 rounded-2xl bg-surface/90 border border-white/10 shadow-xl backdrop-blur">
+        <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-3">
+            {resume.professionalProfile.title}
+        </h3>
+        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+            {resume.professionalProfile.content.join(" ")}
+        </p>
+    </div>
+
+    {/* Education */}
+    <div class="p-6 sm:p-8 rounded-2xl bg-surface/90 border border-white/10 shadow-xl backdrop-blur">
+        <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-3">
+            {resume.education.title}
+        </h3>
+        <ul class="space-y-2">
+            {resume.education.content.map((edu, idx) => (
+                <li class={idx === 0 ? "text-base font-bold text-white" : "text-sm text-zinc-300"}>
+                    {edu}
+                </li>
+            ))}
         </ul>
     </div>
-</div>
 
-<div class="border-t-2 pb-6">
-    <h3 class="text-xl sm:text-2xl font-bold leading-10 mt-2">
-        {resume.additionalInfo.title}
-    </h3>
-    <div class="text-base">
-        {
-            resume.additionalInfo.content.map((info) => (
-                <ul class="ml-6 flex flex-row list-disc gap-2 items-center">
-                    <li class="font-normal text-base">{info}</li>
-                </ul>
-            ))
-        }
+    {/* Technical Skills */}
+    <div class="p-6 sm:p-8 rounded-2xl bg-surface/90 border border-white/10 shadow-xl backdrop-blur">
+        <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-4">
+            {resume.skills.title}
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {
+                resume.skills.content.map((skillCategory) =>
+                    Object.keys(skillCategory).map((categoryName) => (
+                        <div class="p-4 rounded-xl bg-black/40 border border-white/5">
+                            <h4 class="font-bold text-sm text-white mb-1.5 font-mono">
+                                {categoryName}
+                            </h4>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                {skillCategory[categoryName].join(" · ")}
+                            </p>
+                        </div>
+                    ))
+                )
+            }
+        </div>
+    </div>
+
+    {/* Selected Projects */}
+    {resume.projects?.content && (
+        <div class="p-6 sm:p-8 rounded-2xl bg-surface/90 border border-white/10 shadow-xl backdrop-blur">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-4">
+                {resume.projects.title}
+            </h3>
+            <ul class="space-y-4">
+                {resume.projects.content.map((proj) => {
+                    const colonIndex = proj.indexOf(":");
+                    const titlePart = colonIndex !== -1 ? proj.substring(0, colonIndex).trim() : proj;
+                    const descPart = colonIndex !== -1 ? proj.substring(colonIndex + 1).trim() : "";
+                    return (
+                        <li class="p-4 rounded-xl bg-black/40 border border-white/5">
+                            <h4 class="text-sm sm:text-base font-bold text-white mb-1">
+                                {titlePart}
+                            </h4>
+                            {descPart && (
+                                <p class="text-sm text-zinc-300 leading-relaxed">
+                                    {descPart}
+                                </p>
+                            )}
+                        </li>
+                    );
+                })}
+            </ul>
+        </div>
+    )}
+
+    {/* Languages & Additional Info */}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-surface/90 border border-white/10 shadow-xl backdrop-blur">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-3">
+                {resume.languages.title}
+            </h3>
+            <ul class="space-y-2">
+                {resume.languages.content.map((lang) => (
+                    <li class="text-sm text-zinc-300">
+                        <span class="font-bold text-white">{lang.language}:</span> {lang.level}
+                    </li>
+                ))}
+            </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface/90 border border-white/10 shadow-xl backdrop-blur">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-3">
+                {resume.additionalInfo.title}
+            </h3>
+            <ul class="space-y-2 list-disc ml-5 text-sm text-zinc-300">
+                {resume.additionalInfo.content.map((info) => (
+                    <li>{info}</li>
+                ))}
+            </ul>
+        </div>
     </div>
 </div>

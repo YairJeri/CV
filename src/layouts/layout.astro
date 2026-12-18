@@ -1,8 +1,6 @@
 ---
 import "../styles/global.css";
 import Navbar from "../components/navbar.astro";
-import AmbientBackground from "../components/background_ambient.astro";
-import Shade from "../components/shade.astro";
 import type { Translations } from "../i18n/en";
 import Contact from "../components/contact.astro";
 
@@ -18,33 +16,34 @@ const { lang, t, title, socialLinks, email } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+		/>
 		<link
 			rel="stylesheet"
 			href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css"
 		/>
 		<title>{title}</title>
 	</head>
-	<body class="bg-bg text-default font-default h-full w-full min-h-screen">
-		<AmbientBackground />
+	<body class="bg-bg text-default font-default min-h-screen antialiased">
 		<Navbar lang={lang} t={t} socialLinks={socialLinks} />
-		<div class="lg:ml-72">
-			<div
-				class="px-6 md:px-10 max-w-[1300px] flex flex-col mx-auto gap-20"
-			>
-				<slot />
-				<Contact
-					t={t}
-					email={email}
-					github={socialLinks[0].href}
-					linkedin={socialLinks[1].href}
-				/>
-			</div>
+		<div class="max-w-6xl mx-auto px-5 sm:px-8 pt-24 pb-10 flex flex-col gap-20">
+			<slot />
+			<Contact
+				t={t}
+				email={email}
+				github={socialLinks[0].href}
+				linkedin={socialLinks[1].href}
+			/>
 		</div>
 	</body>
 </html>
